@@ -273,7 +273,7 @@ class AuthlibOidc:
         return AsyncOAuth2Client(
             client_id=self._client_id,
             client_secret=self._client_secret,
-            token_endpoint_auth_method="client_secret_basic",  # noqa: S106 - nome do método
+            token_endpoint_auth_method="client_secret_basic",  # noqa: S106  # nosec B106 - nome do método, não segredo
             scope=SCOPE,
             redirect_uri=self._redirect_uri,
             verify=self._tls,
